@@ -1,185 +1,126 @@
+# AgentShell (session log)
+
+AgentShell is a small Python library that records what several AI agents do in a shared terminal session as an append-only log of events, and rebuilds the session's state (who is registered, which commands await approval, what ran) by replaying that log.
+
+> **Status:** an experimental implementation from the Research Radar pipeline, installed from source. It is a bookkeeping layer: it does not open a terminal, run commands, or decide anything itself, and the human approval and conflict "workflows" are event types and state fields, not code that asks a person or detects overlaps. It has pytest tests (135 test functions) and no recorded benchmarks. Published code alone does not establish independent reproduction or production readiness.
+>
+> **Not the same as [agent-shell-coordination](https://github.com/Automate-Capture/agent-shell-coordination).** That repository (package `mat`) is aimed at running commands safely across agents, with file locks and command analysis. This one (package `collab`) only records and replays session events and matches tasks to agents by keyword.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-informational.svg)](https://automate-capture.github.io/agent-shell/)
+
 <p align="center">
-  <img src="assets/hero.jpg" alt="AgentShell" width="900">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/events-dark.svg">
+    <img src="docs/assets/figures/events-light.svg" alt="SessionManager appends four events to events.log: an agent registers, asks to run pytest, a human approves, and the command finishes. get_session_state replays them into one SessionState that shows the agent, the approved request and the command with its exit code. A snapshot can replace the oldest part of the replay, and a new SessionManager on the same folder rebuilds the same state." width="800">
+  </picture>
 </p>
 
-<h1 align="center">AgentShell</h1>
+When several agents work in one terminal, nobody can say afterwards what happened or in what order. *Event sourcing* is the usual answer: never edit the state, only append events, and compute the state by replaying them. `SessionManager` does that for ten kinds of event (an agent registers, a command is queued for approval, a person decides, a command finishes, a file is edited, a working directory changes, and so on). Because the log is a plain file, a new process on the same folder gets the same state back, which is how it recovers from a crash. A second class, `CapabilityRegistry`, scores which agent suits a task by comparing words in the task to the agents' capability strings.
 
-<p align="center">
-  <strong>Real-time collaborative terminal for concurrent AI agent execution.</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Automate-Capture/agent-shell"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT"></a>
-  <a href="https://github.com/Automate-Capture/agent-shell"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
-  <a href="https://github.com/Automate-Capture/agent-shell"><img src="https://img.shields.io/badge/Tests-13%2B-green.svg" alt="Tests 13+"></a>
-</p>
-
----
-
-AgentShell provides an event-sourced coordination layer for multiple AI agents sharing a terminal environment. Every action -- command execution, file edit, directory change, agent registration -- is recorded as an immutable event. Session state is reconstructed deterministically via snapshot + replay, enabling crash recovery without data loss.
-
-A human-in-the-loop approval workflow ensures agents submit commands for review before execution. A capability registry matches tasks to the best-fit agent via keyword scoring.
-
----
-
-## Quick Start
+## Install
 
 ```bash
-pip install agent-shell
+git clone https://github.com/Automate-Capture/agent-shell.git
+cd agent-shell
+pip install -e ".[dev]"
 ```
 
+Python 3.10 or later, no dependencies. The repository is `agent-shell`; the Python package is **`collab`**.
+
+## Try it
+
 ```python
+import tempfile
 import time
-from collab import SessionManager, CapabilityRegistry
 
-# Initialize a persistent session with event sourcing
-session = SessionManager(
-    session_name="my_session",
-    persist_dir="./sessions"
-)
+from collab import CapabilityRegistry, SessionManager
 
-# Register an agent
-session.record_event(
-    event_type="agent_registered",
-    agent_id="coder",
-    payload={
-        "agent_id": "coder",
-        "capabilities": ["python", "debugging"],
-        "metadata": {"model": "claude-3"},
-        "timestamp": time.time(),
-    },
-)
+with tempfile.TemporaryDirectory() as tmp:
+    session = SessionManager(session_name="demo", persist_dir=tmp)
 
-# Query session state (reconstructed from events + snapshots)
-state = session.get_session_state()
-print(state["agents"])           # {'coder': AgentInfo{...}}
-print(session.get_cwd("coder"))  # '/'
+    session.record_event("agent_registered", "coder", {
+        "agent_id": "coder", "capabilities": ["python", "debugging"],
+        "metadata": {}, "timestamp": time.time(),
+    })
+    session.record_event("approval_queued", "coder", {
+        "approval_id": "a1", "agent_id": "coder", "command": "pytest -x",
+        "working_dir": "/", "timestamp": time.time(),
+    })
+    print(session.get_session_state()["pending_approvals"]["a1"]["status"])    # pending
 
-# Track directory changes
-session.set_cwd("coder", "/project/src")
+    session.record_event("approval_decided", "human", {
+        "approval_id": "a1", "status": "approved", "decided_at": time.time(),
+        "edited_command": None, "decision_note": None,
+    })
+    session.record_event("command_executed", "coder", {
+        "approval_id": "a1", "agent_id": "coder", "command": "pytest -x",
+        "exit_code": 0, "output": "", "working_dir": "/", "timestamp": time.time(),
+        "duration_ms": 1200,
+    })
 
-# Record a file edit (stores SHA256 hashes + line range)
-session.record_file_edit(
-    file_path="/project/src/main.py",
-    agent_id="coder",
-    old_content="print('hello')",
-    new_content="print('hello world')",
-)
-
-# Snapshot for fast recovery (gzip-compressed)
-session.persist_snapshot()
-```
-
-### Capability-Based Task Matching
-
-```python
-from collab import CapabilityRegistry
+    # A new manager on the same folder rebuilds the state by replaying events.log.
+    reloaded = SessionManager(session_name="demo", persist_dir=tmp)
+    state = reloaded.get_session_state()
+    print(state["pending_approvals"]["a1"]["status"])                          # approved
+    print(state["recent_commands"][0]["command"], state["event_count"])       # pytest -x 4
 
 registry = CapabilityRegistry()
 registry.register_agent("coder", name="Coder Agent", capabilities=["python", "debugging"])
 registry.register_agent("tester", name="Test Agent", capabilities=["python_testing", "qa"])
-
-# Find best agents for a task (returns scored matches)
-matches = registry.find_agents_for_task("debug Python tests")
-# [('tester', 0.76), ('coder', 0.5)]
-
-registry.get_agent_capabilities("coder")   # ['python', 'debugging']
-registry.get_all_agents()                  # {'coder': AgentInfo{...}, 'tester': AgentInfo{...}}
+print(registry.find_agents_for_task("debug Python tests"))
 ```
 
-## What Can You Do?
+Printed when run once against this repository:
 
-### Event-Sourced Session Management
-Every action (command execution, file edit, directory change, agent registration) is recorded as an immutable event in an append-only log. Session state is reconstructed deterministically via snapshot + event replay, enabling crash recovery without data loss.
-
-### Human-in-the-Loop Approval
-Agents submit commands for human approval before execution. The approval state machine tracks pending, approved, and rejected states with full audit trail. Humans can edit commands before approving them.
-
-### Conflict Detection
-When multiple agents edit the same file, the system detects overlapping line ranges and flags conflicts for human resolution. Conflict metadata tracks which agents are involved and which lines overlap.
-
-### Capability-Based Task Routing
-The `CapabilityRegistry` matches task descriptions to agents via keyword scoring. Register agents with capability strings (e.g., `"python_testing"`, `"debugging"`) and query for the best-fit agent for any task.
-
-## Architecture
-
-AgentShell is built on two core modules:
-
-The **`SessionManager`** implements event sourcing with an append-only `events.log` and gzip-compressed snapshots. It records 10 event types (agent registration, command execution, file edits, directory changes, approval workflow, task lifecycle, conflict detection) and reconstructs full session state via snapshot + replay. The **`CapabilityRegistry`** stores agent capabilities and matches tasks to agents using substring-based keyword scoring. **`Types`** defines the immutable event hierarchy (frozen dataclasses), TypedDict state structures, and exception classes.
-
-```mermaid
-graph TD
-    A[Agent 1] -->|record_event| B(SessionManager);
-    C[Agent 2] -->|record_event| B;
-    B -->|append| D[events.log];
-    B -->|compress| E[snapshots/];
-    D -->|replay| F[SessionState];
-    E -->|load + replay| F;
-    G[CapabilityRegistry] -->|find_agents_for_task| H[Scored Matches];
+```
+pending
+approved
+pytest -x 4
+[('coder', 0.5), ('tester', 0.11428571428571428)]
 ```
 
-## API Reference
+Events are recorded with `record_event(event_type, agent_id, payload)`. The payload keys for each event type are the `Payload` classes in `collab/types.py`. Nothing checks that a command was really approved before it ran: the caller records both facts.
 
-### `collab.SessionManager`
-Event sourcing engine for collaborative terminal sessions. Manages append-only event logs with snapshot compression and deterministic crash recovery.
+## How it works
 
-**Constructor:**
-- `SessionManager(session_name: str, persist_dir: str)`: Initialize or load a session. Creates `{persist_dir}/{session_name}/events.log` and `snapshots/` directory.
+- **One folder per session.** `SessionManager(session_name, persist_dir)` creates `persist_dir/session_name/events.log` (one JSON object per line) and a `snapshots/` folder.
+- **State is a replay.** `get_session_state()` starts from the newest snapshot if there is one, otherwise from an empty state, and applies each later event in order. The result is a `SessionState` dict with `agents`, `current_working_dirs`, `tasks`, `recent_commands` (the last 100), `pending_approvals`, `active_conflicts`, `event_count` and two timestamps.
+- **Snapshots are manual.** `persist_snapshot()` writes the current state as a gzip file. A constant `SNAPSHOT_INTERVAL = 100` exists in the class but nothing uses it, so snapshots are only taken when you call it.
+- **File edits** are recorded with `record_file_edit(file_path, agent_id, old_content, new_content)`: SHA-256 hashes of both versions and the range of lines that differ. A `conflict_detected` event can be recorded and shows up in `active_conflicts`, but no code in this repository finds the conflicts.
+- **Task matching.** `CapabilityRegistry.find_agents_for_task(description)` splits the description into words and scores each agent: 1.0 for an exact match with a capability, lower for partial matches (for example 0.5 when one word contains the other, as with `debug` and `debugging`), averaged over the words, so extra words dilute the score. Agents with score zero are left out. It is separate from `SessionManager`: registering an agent in one does not register it in the other.
 
-**Event Recording:**
-- `record_event(event_type: str, agent_id: str, payload: dict) -> None`: Append immutable event to `events.log`. Auto-generates UUID `event_id` and Unix timestamp. Valid event types: `agent_registered`, `command_executed`, `file_edited`, `directory_changed`, `approval_queued`, `approval_decided`, `approval_executed`, `conflict_detected`, `task_created`, `task_status_changed`.
-- `record_file_edit(file_path: str, agent_id: str, old_content: str, new_content: str) -> None`: Record a `FileEditedEvent` with SHA256 content hashes and computed line range.
+## Reference
 
-**State Queries:**
-- `get_session_state() -> SessionState`: Reconstruct complete state from latest snapshot + event replay (or full replay if no snapshot).
-- `list_agents() -> dict[str, AgentInfo]`: Return all active agents.
-- `get_cwd(agent_id: Optional[str] = None) -> str`: Return agent's current working directory (defaults to `"/"`).
-- `get_recent_commands(limit: int = 10) -> list[CommandRecord]`: Return last N commands, chronologically ordered.
-- `set_cwd(agent_id: str, new_cwd: str) -> None`: Record a `DirectoryChangedEvent`.
+### `SessionManager` (`collab/session_manager.py`)
 
-**Snapshots:**
-- `persist_snapshot() -> None`: Write gzip-compressed snapshot to `snapshots/snapshot-{timestamp}.bin`.
-- `replay_from_snapshot(snapshot_timestamp: float) -> SessionState`: Load snapshot at or before given timestamp, replay subsequent events, return state.
+| Method | What it does |
+|---|---|
+| `SessionManager(session_name, persist_dir)` | Opens or creates the session folder. |
+| `record_event(event_type, agent_id, payload)` | Appends an event. Types: `agent_registered`, `command_executed`, `file_edited`, `directory_changed`, `approval_queued`, `approval_decided`, `approval_executed`, `conflict_detected`, `task_created`, `task_status_changed`. An unknown type raises `EventReplayError`. |
+| `record_file_edit(file_path, agent_id, old_content, new_content)` | Records a `file_edited` event with hashes and line range. |
+| `set_cwd(agent_id, new_cwd)` / `get_cwd(agent_id=None)` | Record and read an agent's working directory (default `"/"`). |
+| `get_session_state()` | The replayed `SessionState`. |
+| `list_agents()`, `get_recent_commands(limit=10)` | Views of that state. |
+| `persist_snapshot()`, `replay_from_snapshot(snapshot_timestamp)` | Write a gzip snapshot; rebuild state from the snapshot at or before a time plus later events. |
 
-### `collab.CapabilityRegistry`
-Agent capability storage and task-to-agent matching via keyword scoring.
+### `CapabilityRegistry` (`collab/capability_registry.py`)
 
-- `register_agent(agent_id: str, name: str, capabilities: list[str]) -> None`: Register agent with capability strings.
-- `find_agents_for_task(task_description: str) -> list[tuple[str, float]]`: Return `(agent_id, score)` pairs sorted by descending match score (0.0--1.0).
-- `deregister_agent(agent_id: str) -> None`: Remove agent (idempotent).
-- `get_agent_capabilities(agent_id: str) -> list[str]`: Get capabilities (raises `KeyError` if not found).
-- `get_all_agents() -> dict[str, AgentInfo]`: Return all registered agents.
+`register_agent(agent_id, name, capabilities)`, `find_agents_for_task(task_description) -> list[(agent_id, score)]`, `deregister_agent(agent_id)`, `get_agent_capabilities(agent_id)` (raises `KeyError` if unknown), `get_all_agents()`. The `name` argument is accepted but not stored.
 
-### `collab.types.SessionState`
-TypedDict representing the current state of a collaborative session.
+### Types (`collab/types.py`)
 
-- `session_id: str`: Unique identifier for the session.
-- `agents: dict[str, AgentInfo]`: Mapping of agent_id to AgentInfo.
-- `current_working_dirs: dict[str, str]`: Current working directory per agent.
-- `tasks: dict[str, TaskStatus]`: Pending and active tasks.
-- `recent_commands: list[CommandRecord]`: Last 100 executed commands.
-- `pending_approvals: dict[str, ApprovalRequest]`: Approval requests awaiting decision.
-- `active_conflicts: dict[str, ConflictInfo]`: Detected file/resource conflicts.
-- `event_count: int`: Total events in session.
-- `created_at: float`: Unix timestamp of session creation.
-- `last_updated_at: float`: Unix timestamp of last event.
+Frozen dataclasses for the ten events, `TypedDict`s for the state (`SessionState`, `AgentInfo`, `ApprovalRequest`, `TaskStatus`, `CommandRecord`, `ConflictInfo`), and the exception classes (`CollabError`, `SnapshotCorruptedError`, `EventReplayError`, and others).
 
-## Research Background
+### Tests
 
-This project applies event sourcing patterns from distributed systems to multi-agent terminal coordination. The append-only event log provides a complete audit trail and enables deterministic crash recovery via snapshot + replay. The approval workflow implements a state machine for human-in-the-loop oversight of autonomous agent actions.
+`tests/` holds pytest tests for the session manager, registry, types and their integration (`pip install -e ".[dev]"`, then `pytest`).
 
-## Testing
+## Paper
 
-The test suite is in the `tests/` directory with `conftest.py` for shared fixtures. Tests cover session manager event recording and state reconstruction, capability registry matching and scoring, type serialization, and session-capability integration.
+The repository includes a short paper by the project author, [`paper/AgentShell-Young2026.pdf`](paper/AgentShell-Young2026.pdf) (source `paper/main.tex`, titled "Turn your terminal into a collaborative workspace for AI agents"). It is the project's own write-up, not an earlier published method, and the repository records no benchmark results. [agent-shell-coordination](https://github.com/Automate-Capture/agent-shell-coordination) carries a paper with the same title. The [documentation site](https://automate-capture.github.io/agent-shell/) covers the same code.
 
-## Contributing
+## Contributing and licence
 
-We welcome contributions! Please feel free to fork the repository and submit a Pull Request. Ensure you adhere to the existing coding standards and update the test suite when introducing new features.
-
-## Citation
-
-While this artifact addresses a niche technical pattern, the underlying concepts draw heavily from:
-*   Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system.
-
-## License
-MIT
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence: [LICENSE](LICENSE).
