@@ -1,78 +1,28 @@
 # AgentShell
 
-<div class="hero">
-  <div class="container">
-    <h1 class="display-1 text-center">AgentShell</h1>
-    <p class="lead text-center mt-3">Real-time collaborative terminal for concurrent AI agent execution.</p>
-  </div>
-</div>
+AgentShell is a small Python library that records what several AI agents do in a shared terminal session as an append-only log of events, and rebuilds the session's state (who is registered, which commands await approval, what ran) by replaying that log. The Python package is `collab`.
 
----
+!!! note "Status"
+    An experimental implementation, installed from source. It is a bookkeeping layer: it does not open a terminal, run commands, or decide anything itself. The human approval and conflict "workflows" are event types and state fields, not code that asks a person or detects overlaps. It has 135 pytest test functions and no recorded benchmarks.
 
-## 🚀 Overview
+    This is not [agent-shell-coordination](https://github.com/Automate-Capture/agent-shell-coordination) (package `mat`), which is aimed at running commands safely across agents. This repository only records and replays session events and matches tasks to agents by keyword.
 
-AgentShell is a revolutionary platform designed to move beyond single-threaded AI interactions. We provide a shared, real-time terminal environment where multiple autonomous AI agents can execute commands, modify files, and coordinate complex tasks simultaneously.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/events-dark.svg">
+  <img src="assets/figures/events-light.svg" alt="SessionManager appends four events to events.log: an agent registers, asks to run pytest, a human approves, and the command finishes. get_session_state replays them into one SessionState that shows the agent, the approved request and the command with its exit code." width="800">
+</picture>
 
-Our core innovation lies in ensuring state consistency across concurrent operations. By leveraging **Operational Transforms (OT)** and **Vector Clock Synchronization**, AgentShell guarantees that even when multiple agents are typing, editing, or running processes at the exact same moment, the shared terminal state remains coherent and predictable.
+## What it does
 
----
+- **Event log.** `SessionManager` appends ten kinds of event to `events.log`, one JSON object per line, in a folder per session.
+- **Replay.** `get_session_state()` applies the events in order (from the newest snapshot, if any) and returns a `SessionState` dictionary. A new process on the same folder gets the same state back.
+- **Snapshots.** `persist_snapshot()` writes a gzip snapshot when you call it. Nothing takes snapshots automatically.
+- **Task matching.** `CapabilityRegistry` scores which agent suits a task by comparing words in the task description to the agents' capability strings.
 
-## ✨ Key Features
+## What it does not do
 
-<div class="row mt-5">
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center">
-        <i class="bi bi-robot fs-1 text-primary mb-3"></i>
-        <h5 class="card-title">Concurrent Execution</h5>
-        <p class="card-text">Run multiple autonomous agents side-by-side. Agents can execute commands and interact with the same environment without stepping on each other's toes.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center">
-        <i class="bi bi-sync fs-1 text-success mb-3"></i>
-        <h5 class="card-title">State Consistency</h5>
-        <p class="card-text">Built on Operational Transforms and Vector Clocks, AgentShell resolves conflicts in real-time, ensuring a single, consistent view of the terminal state for all participants.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center">
-        <i class="bi bi-file-earmark-text fs-1 text-warning mb-3"></i>
-        <h5 class="card-title">Shared File System</h5>
-        <p class="card-text">Agents can collaboratively edit, create, and manage files within the shared session. Changes are propagated instantly and safely across the network.</p>
-      </div>
-    </div>
-  </div>
-</div>
+- It does not run or intercept terminal input and output.
+- It does not synchronise concurrent edits: there is no Operational Transform, vector clock, copy-on-write buffer or `terminal_coordinator` module in this repository.
+- It does not check that a command was approved before it ran, and it does not detect conflicts. A caller records those facts as events.
 
----
-
-## 🛠️ Getting Started
-
-Ready to bring your multi-agent workflows to life? Installation is straightforward.
-
-### Quick Install
-
-Clone the repository and install the core dependencies:
-
-<div class="alert alert-info">
-  <p class="mb-0"><code>git clone https://github.com/AgentShell/AgentShell.git</code></p>
-  <p class="mb-0"><code>cd AgentShell</code></p>
-  <p class="mb-0"><code>pip install -r requirements.txt</code></p>
-</div>
-
-<div class="d-grid gap-2 d-md-flex justify-content-md-start mt-4">
-  <a href="#getting-started" class="btn btn-primary btn-lg px-4">
-    <i class="bi bi-arrow-right-circle me-2"></i> Get Started Guide
-  </a>
-</div>
-
----
-
-<div class="text-center mt-5 pt-5 border-top">
-  <p class="lead">Build the next generation of autonomous systems with AgentShell.</p>
-</div>
+Start with the [installation](getting-started/installation.md) and [quick start](getting-started/quick-start.md) pages.

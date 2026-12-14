@@ -5,14 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "agent-shell"
 version = "0.1.0"
-description = "Real-time collaborative terminal for concurrent AI agent execution."
+description = "Event log and replay for the session state of several AI agents sharing a terminal (package: collab)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
     { name = "Andrew Young", email = "research@automate-capture.com" },
 ]
-keywords = ["AI agents", "Terminal", "Collaboration", "Operational Transforms", "Concurrency"]
+keywords = ["AI agents", "Terminal", "Event sourcing", "Session log"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -43,6 +43,9 @@ Homepage = "https://github.com/Automate-Capture/agent-shell"
 Documentation = "https://automate-capture.github.io/agent-shell/"
 Repository = "https://github.com/Automate-Capture/agent-shell"
 Issues = "https://github.com/Automate-Capture/agent-shell/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["collab"]
 
 [tool.ruff]
 line-length = 100

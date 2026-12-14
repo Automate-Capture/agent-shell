@@ -1,6 +1,6 @@
 site_name: AgentShell
 site_url: https://automate-capture.github.io/agent-shell/
-site_description: "Real-time collaborative terminal for concurrent AI agent execution."
+site_description: "Event log and replay for the session state of several AI agents sharing a terminal."
 site_author: Andrew Young
 repo_url: https://github.com/Automate-Capture/agent-shell
 repo_name: Automate-Capture/agent-shell

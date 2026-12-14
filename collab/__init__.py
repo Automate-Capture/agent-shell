@@ -1,8 +1,10 @@
 """
-Collaborative Terminal for AI Agents
+Session log for several AI agents sharing a terminal.
 
-A human-in-the-loop multi-agent terminal system that enables multiple specialized
-AI agents to work together on complex shell tasks under continuous human supervision.
+SessionManager records session events (agent registered, approval queued or decided,
+command executed, file edited, directory changed, task events) in an append-only log and
+rebuilds the session state by replaying it. CapabilityRegistry scores agents against a
+task description by keyword. Neither class runs commands or opens a terminal.
 """
 
 __version__ = "0.1.0"

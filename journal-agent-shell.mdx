@@ -1,6 +1,6 @@
 ---
 title: "AgentShell: Turn your terminal into a collaborative workspace for AI age"
-abstract: "Real-time collaborative terminal for concurrent AI agent execution."
+abstract: "Event log and replay for the session state of several AI agents sharing a terminal."
 authors:
   - name: "Andrew Young"
     affiliation: "Automate Capture Research"
@@ -15,10 +15,22 @@ featured: false
 pdfUrl: "https://research.automate-capture.com/papers/RR-agent-shell-Young2026.pdf"
 ---
 
-This past sprint has been intensely focused on laying the foundational architecture for AgentShell, and I feel we’ve made significant strides in moving this from a conceptual idea to a tangible, albeit complex, system. The core motivation behind AgentShell stems from the current limitations of how we interact with AI. Right now, we treat LLMs as sequential query-response tools—ask a question, get an answer, move on. This is fundamentally antithetical to how complex software development or system administration actually works. Real-world tasks require concurrency, shared state, and coordination. We envision a future where a team of specialized AI agents—one for networking, one for code generation, one for documentation—can all operate within the same live terminal session, collaborating on a single codebase or infrastructure task. The goal, therefore, isn't just to give agents a shell; it's to give them a *shared, collaborative workspace* where their actions are synchronized and their state is consistent, much like multiple human developers working on a shared IDE.
+**Correction (December 2026).** An earlier version of this entry said AgentShell multiplexes agents in one pseudo-terminal using a `terminal_coordinator` module, copy-on-write terminal buffers, Operational Transforms and vector clocks. The repository contains none of that and records no benchmark. This entry now describes the code that exists. It is the `collab` package of the `agent-shell` repository, not the sibling `agent-shell-coordination` repository, which has a paper with the same title.
 
-Technically, the most challenging piece we’ve tackled is the `terminal_coordinator` module, specifically implementing the copy-on-write (CoW) virtual terminal. A standard terminal session is inherently sequential; one input stream dictates the next. When multiple agents are trying to inject commands, modify files, or stream output simultaneously, chaos ensues. Our CoW approach allows us to treat the terminal state—the buffer, the current working directory, the file system view—as a versioned object. When an agent needs to make a change (e.g., running `ls` or piping output), instead of mutating the global state directly, it creates a private, writable copy of the current state. This allows concurrent operations to proceed in isolation. The real heavy lifting, however, comes from integrating Operational Transforms (OT) and vector clocks. When Agent A's change needs to be merged with Agent B's change, OT algorithms are used to mathematically transform one operation relative to the other, ensuring that the final merged state reflects both intended actions without corruption. Vector clocks track causality, telling us *when* an operation occurred relative to others, which is crucial for deciding the correct transformation order.
+## The problem
 
-The learning curve here has been steep, particularly around the practical application of OT in a high-throughput, asynchronous environment. While the theory of OT is well-established in collaborative text editing (like Google Docs), applying it to the complex, stateful operations of a shell—where an "operation" isn't just a character insertion but could be a multi-line process execution or a file descriptor change—is proving to be a massive undertaking. A key limitation right now is the latency introduced by the transformation and synchronization overhead; for very rapid, low-level interactions, the coordination layer itself becomes a bottleneck. Future work must focus on optimizing the delta encoding of terminal operations to minimize the data payload required for transformation.
+When several AI agents work in one terminal, nobody can say afterwards what happened or in what order. Most agent frameworks pass messages between agents and say little about the stateful, sequential session they act in.
 
-This project sits at a fascinating intersection of distributed systems, human-computer interaction (HCI), and AI agency. It directly challenges the traditional single-user paradigm of the command line. By borrowing concepts from CRDTs and OT, we are essentially building a distributed, stateful environment for AI. This connects to broader research in multi-agent systems, but pushes it into the realm of *shared, mutable environments*, which is a significant step beyond simple agent-to-agent message passing. If we succeed, AgentShell could redefine how we automate complex, multi-step computational workflows, moving us from scripting to true, collaborative digital teamwork.
+## What was built
+
+AgentShell is a small Python library with no dependencies. `SessionManager` appends events to an `events.log` file, one JSON object per line, in a folder per session. There are ten event types: an agent registers, a command is queued for approval, a person decides, a command finishes, a file is edited, a working directory changes, a conflict is recorded, and tasks are created or change status. `get_session_state()` replays the log, starting from the newest snapshot if there is one, and returns the session state. A new `SessionManager` on the same folder gets the same state back. `CapabilityRegistry` scores which agent suits a task by comparing words in the task description to the agents' capability strings.
+
+It is a bookkeeping layer. It does not open a terminal or run commands. The approval and conflict workflows are event types and state fields: the library does not ask a person, does not check that a command was approved before it ran, and does not detect conflicts. Snapshots are written only when `persist_snapshot()` is called.
+
+## What was not built
+
+The original plan was a shared pseudo-terminal where concurrent keystrokes from several agents are merged with Operational Transforms and ordered with vector clocks, on copy-on-write buffers. None of this is implemented, so there is no result about its latency or consistency. It remains open work.
+
+## Tests
+
+The repository has 135 pytest test functions for the session manager, the registry and the types. They pass locally (135 passed). No test uses threads or processes, and no benchmark is recorded.
