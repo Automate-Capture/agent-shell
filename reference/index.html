@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time collaborative terminal for concurrent AI agent execution.">
+        <meta name="description" content="Event log and replay for the session state of several AI agents sharing a terminal.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agentshell-api-reference" class="md-skip">
+        <a href="#api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -623,132 +623,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#worktreesissue-6535e621-05-approval-gatecollab" class="md-nav__link">
+  <a href="#sessionmanager-collabsession_managerpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📂 .worktrees/issue-6535e621-05-approval-gate/collab/
+        SessionManager (collab/session_manager.py)
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="📂 .worktrees/issue-6535e621-05-approval-gate/collab/">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#collabtypespy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/types.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabcapability_registrypy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/capability_registry.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabsession_managerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/session_manager.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collab__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#worktreesissue-6535e621-06-conflict-resolvercollab" class="md-nav__link">
+  <a href="#capabilityregistry-collabcapability_registrypy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📂 .worktrees/issue-6535e621-06-conflict-resolver/collab/
+        CapabilityRegistry (collab/capability_registry.py)
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="📂 .worktrees/issue-6535e621-06-conflict-resolver/collab/">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#collabtypespy_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/types.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabcapability_registrypy_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/capability_registry.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabsession_managerpy_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/session_manager.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabconflict_resolverpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/conflict_resolver.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-implementation-detail-terminal_coordinator" class="md-nav__link">
+  <a href="#types-collabtypespy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ Core Implementation Detail: terminal_coordinator
+        Types (collab/types.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
       
     </span>
   </a>
@@ -844,132 +755,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#worktreesissue-6535e621-05-approval-gatecollab" class="md-nav__link">
+  <a href="#sessionmanager-collabsession_managerpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📂 .worktrees/issue-6535e621-05-approval-gate/collab/
+        SessionManager (collab/session_manager.py)
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="📂 .worktrees/issue-6535e621-05-approval-gate/collab/">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#collabtypespy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/types.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabcapability_registrypy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/capability_registry.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabsession_managerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/session_manager.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collab__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#worktreesissue-6535e621-06-conflict-resolvercollab" class="md-nav__link">
+  <a href="#capabilityregistry-collabcapability_registrypy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📂 .worktrees/issue-6535e621-06-conflict-resolver/collab/
+        CapabilityRegistry (collab/capability_registry.py)
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="📂 .worktrees/issue-6535e621-06-conflict-resolver/collab/">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#collabtypespy_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/types.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabcapability_registrypy_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/capability_registry.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabsession_managerpy_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/session_manager.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collabconflict_resolverpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        collab/conflict_resolver.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-implementation-detail-terminal_coordinator" class="md-nav__link">
+  <a href="#types-collabtypespy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ Core Implementation Detail: terminal_coordinator
+        Types (collab/types.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
       
     </span>
   </a>
@@ -996,228 +818,53 @@
   
 
 
-<h1 id="agentshell-api-reference">AgentShell API Reference<a class="headerlink" href="#agentshell-api-reference" title="Permanent link">&para;</a></h1>
-<p>AgentShell is a framework designed to build real-time collaborative AI agent terminal systems. It enables multiple autonomous agents to concurrently interact with shared terminal sessions, ensuring state consistency and conflict resolution using advanced techniques like Operational Transforms (OT) and Vector Clock synchronization.</p>
-<p>This reference details the public interfaces of the modules found within the development worktrees.</p>
-<hr />
-<h2 id="worktreesissue-6535e621-05-approval-gatecollab">📂 <code>.worktrees/issue-6535e621-05-approval-gate/collab/</code><a class="headerlink" href="#worktreesissue-6535e621-05-approval-gatecollab" title="Permanent link">&para;</a></h2>
-<p>This module handles the core collaboration logic for the Approval Gate feature, managing sessions and capabilities.</p>
-<h3 id="collabtypespy"><code>collab/types.py</code><a class="headerlink" href="#collabtypespy" title="Permanent link">&para;</a></h3>
-<p>Defines the fundamental data structures used across the collaboration system.</p>
+<h1 id="api-reference">API reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>All names are importable from <code>collab</code>. This is the full public surface of the three modules.</p>
+<h2 id="sessionmanager-collabsession_managerpy"><code>SessionManager</code> (<code>collab/session_manager.py</code>)<a class="headerlink" href="#sessionmanager-collabsession_managerpy" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Class/Function</th>
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Example Usage</th>
+<th>Method</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>AgentID</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">A unique identifier for an autonomous agent.</td>
-<td style="text-align: left;"><code>agent_id = AgentID("agent-alpha")</code></td>
+<td><code>SessionManager(session_name, persist_dir)</code></td>
+<td>Opens or creates the session folder.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>SessionID</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">A unique identifier for a shared terminal session.</td>
-<td style="text-align: left;"><code>session_id = SessionID("term-123")</code></td>
+<td><code>record_event(event_type, agent_id, payload)</code></td>
+<td>Appends an event. Types: <code>agent_registered</code>, <code>command_executed</code>, <code>file_edited</code>, <code>directory_changed</code>, <code>approval_queued</code>, <code>approval_decided</code>, <code>approval_executed</code>, <code>conflict_detected</code>, <code>task_created</code>, <code>task_status_changed</code>. An unknown type raises <code>EventReplayError</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>Operation</code></td>
-<td style="text-align: left;"><code>dataclass</code></td>
-<td style="text-align: left;">Represents a single atomic change (e.g., keystroke, command execution) applied to the terminal state.</td>
-<td style="text-align: left;"><code>op = Operation(type="input", data="hello")</code></td>
+<td><code>record_file_edit(file_path, agent_id, old_content, new_content)</code></td>
+<td>Records a <code>file_edited</code> event with hashes and line range.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>VectorClock</code></td>
-<td style="text-align: left;"><code>dict[AgentID, int]</code></td>
-<td style="text-align: left;">Tracks the causality and versioning across agents.</td>
-<td style="text-align: left;"><code>vc = VectorClock({"agent-a": 5, "agent-b": 2})</code></td>
+<td><code>set_cwd(agent_id, new_cwd)</code> / <code>get_cwd(agent_id=None)</code></td>
+<td>Record and read an agent's working directory (default <code>"/"</code>).</td>
+</tr>
+<tr>
+<td><code>get_session_state()</code></td>
+<td>The replayed <code>SessionState</code>.</td>
+</tr>
+<tr>
+<td><code>list_agents()</code>, <code>get_recent_commands(limit=10)</code></td>
+<td>Views of that state.</td>
+</tr>
+<tr>
+<td><code>persist_snapshot()</code>, <code>replay_from_snapshot(snapshot_timestamp)</code></td>
+<td>Write a gzip snapshot; rebuild state from the snapshot at or before a time plus later events.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="collabcapability_registrypy"><code>collab/capability_registry.py</code><a class="headerlink" href="#collabcapability_registrypy" title="Permanent link">&para;</a></h3>
-<p>Manages which agents possess which permissions or capabilities within a shared session.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Class/Function</th>
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Example Usage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>CapabilityRegistry</code></td>
-<td style="text-align: left;"><code>class</code></td>
-<td style="text-align: left;">Stores and manages the set of capabilities granted to each <code>AgentID</code> for a given session.</td>
-<td style="text-align: left;"><code>registry = CapabilityRegistry()</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>register_capability</code></td>
-<td style="text-align: left;"><code>(agent_id: AgentID, capability: str)</code></td>
-<td style="text-align: left;">Grants a specific capability to an agent.</td>
-<td style="text-align: left;"><code>registry.register_capability(agent_id, "write_file")</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>has_capability</code></td>
-<td style="text-align: left;"><code>(agent_id: AgentID, capability: str) -&gt; bool</code></td>
-<td style="text-align: left;">Checks if an agent possesses a required capability.</td>
-<td style="text-align: left;"><code>if registry.has_capability(agent_id, "execute_command"): ...</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="collabsession_managerpy"><code>collab/session_manager.py</code><a class="headerlink" href="#collabsession_managerpy" title="Permanent link">&para;</a></h3>
-<p>Handles the lifecycle and state management of collaborative terminal sessions.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Class/Function</th>
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Example Usage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>SessionManager</code></td>
-<td style="text-align: left;"><code>class</code></td>
-<td style="text-align: left;">Manages the creation, retrieval, and state persistence of active sessions.</td>
-<td style="text-align: left;"><code>manager = SessionManager()</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>create_session</code></td>
-<td style="text-align: left;"><code>(initial_state: dict) -&gt; SessionID</code></td>
-<td style="text-align: left;">Initializes a new collaborative session with a starting state.</td>
-<td style="text-align: left;"><code>sid = manager.create_session({"cwd": "/home"})</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>get_session_state</code></td>
-<td style="text-align: left;"><code>(session_id: SessionID) -&gt; dict</code></td>
-<td style="text-align: left;">Retrieves the current, synchronized state of a session.</td>
-<td style="text-align: left;"><code>state = manager.get_session_state(sid)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>apply_operation</code></td>
-<td style="text-align: left;"><code>(session_id: SessionID, op: Operation) -&gt; bool</code></td>
-<td style="text-align: left;">Attempts to apply an operation to the session state, subject to validation.</td>
-<td style="text-align: left;"><code>success = manager.apply_operation(sid, op)</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="collab__init__py"><code>collab/__init__.py</code><a class="headerlink" href="#collab__init__py" title="Permanent link">&para;</a></h3>
-<p>(Acts as the primary entry point, typically re-exporting key components from the submodules.)</p>
-<hr />
-<h2 id="worktreesissue-6535e621-06-conflict-resolvercollab">📂 <code>.worktrees/issue-6535e621-06-conflict-resolver/collab/</code><a class="headerlink" href="#worktreesissue-6535e621-06-conflict-resolvercollab" title="Permanent link">&para;</a></h2>
-<p>This module focuses on the advanced logic required to merge concurrent operations safely, specifically implementing Operational Transforms (OT) and Vector Clock synchronization.</p>
-<h3 id="collabtypespy_1"><code>collab/types.py</code><a class="headerlink" href="#collabtypespy_1" title="Permanent link">&para;</a></h3>
-<p>(Shares definitions with the Approval Gate module, but may include OT-specific structures.)</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Class/Function</th>
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Example Usage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>Transform</code></td>
-<td style="text-align: left;"><code>dataclass</code></td>
-<td style="text-align: left;">Represents the transformation function needed to adjust one operation against another.</td>
-<td style="text-align: left;"><code>t = Transform(op1, op2)</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="collabcapability_registrypy_1"><code>collab/capability_registry.py</code><a class="headerlink" href="#collabcapability_registrypy_1" title="Permanent link">&para;</a></h3>
-<p>(Similar to the Approval Gate module, but may be specialized for conflict resolution permissions.)</p>
-<h3 id="collabsession_managerpy_1"><code>collab/session_manager.py</code><a class="headerlink" href="#collabsession_managerpy_1" title="Permanent link">&para;</a></h3>
-<p>(Manages the session, but now integrates the conflict resolution layer before state commitment.)</p>
-<h3 id="collabconflict_resolverpy"><code>collab/conflict_resolver.py</code><a class="headerlink" href="#collabconflict_resolverpy" title="Permanent link">&para;</a></h3>
-<p>The core module for handling concurrent edits and operations.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Class/Function</th>
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Example Usage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>ConflictResolver</code></td>
-<td style="text-align: left;"><code>class</code></td>
-<td style="text-align: left;">Implements the logic for applying operations while maintaining consistency across divergent histories.</td>
-<td style="text-align: left;"><code>resolver = ConflictResolver()</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>transform_operation</code></td>
-<td style="text-align: left;"><code>(op_a: Operation, op_b: Operation) -&gt; Operation</code></td>
-<td style="text-align: left;">Transforms <code>op_a</code> so it can be correctly applied after <code>op_b</code> has already been applied.</td>
-<td style="text-align: left;"><code>transformed_op = resolver.transform_operation(op_new, op_committed)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>merge_operations</code></td>
-<td style="text-align: left;"><code>(history: list[Operation], new_op: Operation, vc: VectorClock) -&gt; tuple[list[Operation], Operation]</code></td>
-<td style="text-align: left;">Merges a new operation into the existing history, resolving conflicts via OT and updating the Vector Clock.</td>
-<td style="text-align: left;"><code>new_history, final_op = resolver.merge_operations(history, op, vc)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>resolve_divergence</code></td>
-<td style="text-align: left;"><code>(history_a: list[Operation], history_b: list[Operation]) -&gt; tuple[list[Operation], list[Operation]]</code></td>
-<td style="text-align: left;">Merges two divergent histories into a single, consistent sequence.</td>
-<td style="text-align: left;"><code>merged_a, merged_b = resolver.resolve_divergence(hist_a, hist_b)</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="core-implementation-detail-terminal_coordinator">⚙️ Core Implementation Detail: <code>terminal_coordinator</code><a class="headerlink" href="#core-implementation-detail-terminal_coordinator" title="Permanent link">&para;</a></h2>
-<p>While not explicitly listed as a separate file in the provided structure, the description implies the existence of a <code>terminal_coordinator</code> module responsible for the low-level PTY and OT integration.</p>
-<p><strong>Conceptual Module: <code>terminal_coordinator</code></strong></p>
-<p>This module is responsible for the real-time interaction layer, utilizing Copy-On-Write (CoW) buffers and the <code>ConflictResolver</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Class/Function</th>
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Example Usage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>VirtualTerminalBuffer</code></td>
-<td style="text-align: left;"><code>class</code></td>
-<td style="text-align: left;">Implements a CoW buffer structure for the terminal state, allowing atomic snapshots and efficient diffing.</td>
-<td style="text-align: left;"><code>buffer = VirtualTerminalBuffer(initial_content)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>TerminalCoordinator</code></td>
-<td style="text-align: left;"><code>class</code></td>
-<td style="text-align: left;">Orchestrates the PTY interaction, applying operations via OT, and managing the CoW buffer state.</td>
-<td style="text-align: left;"><code>coordinator = TerminalCoordinator(session_id, resolver)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>process_input</code></td>
-<td style="text-align: left;"><code>(raw_input: bytes, agent_id: AgentID) -&gt; list[Operation]</code></td>
-<td style="text-align: left;">Takes raw terminal input, converts it into an <code>Operation</code>, and submits it for OT resolution.</td>
-<td style="text-align: left;"><code>ops = coordinator.process_input(b'ls\n', agent_id)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>apply_remote_op</code></td>
-<td style="text-align: left;"><code>(op: Operation, vc: VectorClock) -&gt; bool</code></td>
-<td style="text-align: left;">Applies an operation received from another agent, triggering necessary transformations against the local state.</td>
-<td style="text-align: left;"><code>success = coordinator.apply_remote_op(received_op, received_vc)</code></td>
-</tr>
-</tbody>
-</table>
+<h2 id="capabilityregistry-collabcapability_registrypy"><code>CapabilityRegistry</code> (<code>collab/capability_registry.py</code>)<a class="headerlink" href="#capabilityregistry-collabcapability_registrypy" title="Permanent link">&para;</a></h2>
+<p><code>register_agent(agent_id, name, capabilities)</code>, <code>find_agents_for_task(task_description) -&gt; list[(agent_id, score)]</code>, <code>deregister_agent(agent_id)</code>, <code>get_agent_capabilities(agent_id)</code> (raises <code>KeyError</code> if unknown), <code>get_all_agents()</code>. The <code>name</code> argument is accepted but not stored.</p>
+<h2 id="types-collabtypespy">Types (<code>collab/types.py</code>)<a class="headerlink" href="#types-collabtypespy" title="Permanent link">&para;</a></h2>
+<p>Frozen dataclasses for the ten events, <code>TypedDict</code>s for the state (<code>SessionState</code>, <code>AgentInfo</code>, <code>ApprovalRequest</code>, <code>TaskStatus</code>, <code>CommandRecord</code>, <code>ConflictInfo</code>), and the exception classes (<code>CollabError</code>, <code>SnapshotCorruptedError</code>, <code>EventReplayError</code>, and others).</p>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<p><code>tests/</code> holds pytest tests for the session manager, registry, types and their integration. Run <code>pytest</code> after <code>pip install -e ".[dev]"</code>.</p>
 
 
 

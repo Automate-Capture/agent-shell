@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time collaborative terminal for concurrent AI agent execution.">
+        <meta name="description" content="Event log and replay for the session state of several AI agents sharing a terminal.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-background-agentshell" class="md-skip">
+        <a href="#research-background" class="md-skip">
           Skip to content
         </a>
       
@@ -650,10 +650,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-problem-statement" class="md-nav__link">
+  <a href="#problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Problem Statement
+        Problem
       
     </span>
   </a>
@@ -661,60 +661,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-is-implemented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Related Work and Existing Approaches">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#21-multi-agent-systems-mas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1. Multi-Agent Systems (MAS)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#22-collaborative-editing-and-distributed-text-editing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2. Collaborative Editing and Distributed Text Editing
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#23-distributed-state-management" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.3. Distributed State Management
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-contribution-and-advancement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Contribution and Advancement
+        What is implemented
       
     </span>
   </a>
@@ -722,10 +672,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#what-is-not-implemented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        What is not implemented
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paper
       
     </span>
   </a>
@@ -794,10 +755,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-problem-statement" class="md-nav__link">
+  <a href="#problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Problem Statement
+        Problem
       
     </span>
   </a>
@@ -805,60 +766,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-is-implemented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Related Work and Existing Approaches">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#21-multi-agent-systems-mas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1. Multi-Agent Systems (MAS)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#22-collaborative-editing-and-distributed-text-editing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2. Collaborative Editing and Distributed Text Editing
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#23-distributed-state-management" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.3. Distributed State Management
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-contribution-and-advancement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Contribution and Advancement
+        What is implemented
       
     </span>
   </a>
@@ -866,10 +777,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#what-is-not-implemented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        What is not implemented
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paper
       
     </span>
   </a>
@@ -896,34 +818,15 @@
   
 
 
-<h1 id="research-background-agentshell">Research Background: AgentShell<a class="headerlink" href="#research-background-agentshell" title="Permanent link">&para;</a></h1>
-<h2 id="1-problem-statement">1. Problem Statement<a class="headerlink" href="#1-problem-statement" title="Permanent link">&para;</a></h2>
-<p>The proliferation of autonomous AI agents capable of interacting with operating systems (e.g., code execution, file manipulation, process management) presents a significant challenge in multi-agent system design. While individual agents can operate effectively in isolated environments, real-world complex tasks often require coordinated effort among multiple specialized agents (e.g., a "Planner" agent, a "Coder" agent, and a "Tester" agent).</p>
-<p>Current paradigms for multi-agent collaboration typically rely on high-level, abstract communication protocols—such as message queues (e.g., Kafka, RabbitMQ) or dedicated orchestration frameworks (e.g., LangChain, AutoGen)—where agents exchange structured data (JSON, YAML) describing <em>intent</em> or <em>results</em>. However, this abstraction layer often fails to capture the nuances of low-level, stateful, interactive computing environments. When agents need to jointly manipulate a shared, dynamic resource—such as a live shell session, a configuration file being actively edited, or the output stream of a running process—the existing message-passing models become cumbersome, requiring complex serialization and deserialization of the entire state for every minor interaction.</p>
-<p><strong>AgentShell addresses this gap by proposing a system where multiple autonomous agents can interact with a single, shared, real-time terminal session as if they were collaborating directly on a shared workspace.</strong> The core research problem is how to maintain <strong>strong state consistency</strong> and <strong>resolve concurrent modifications</strong> (e.g., two agents simultaneously typing commands or editing the same line in a file buffer) within a low-level, stream-based interface like a Pseudo-Terminal (PTY), while preserving the fidelity of the interactive session.</p>
-<h2 id="2-related-work-and-existing-approaches">2. Related Work and Existing Approaches<a class="headerlink" href="#2-related-work-and-existing-approaches" title="Permanent link">&para;</a></h2>
-<p>The problem space intersects three distinct areas of computer science: Multi-Agent Systems (MAS), Distributed Systems, and Collaborative Editing.</p>
-<h3 id="21-multi-agent-systems-mas">2.1. Multi-Agent Systems (MAS)<a class="headerlink" href="#21-multi-agent-systems-mas" title="Permanent link">&para;</a></h3>
-<p>Traditional MAS research focuses heavily on agent interaction protocols (e.g., FIPA ACL) and task decomposition. While frameworks like AutoGen enable multi-agent workflows, they operate at a semantic level. They treat the terminal as an external black box, only observing the final output, not the intermediate, concurrent command execution. Existing solutions lack the necessary mechanism to synchronize <em>low-level, operational</em> changes within the shared environment.</p>
-<h3 id="22-collaborative-editing-and-distributed-text-editing">2.2. Collaborative Editing and Distributed Text Editing<a class="headerlink" href="#22-collaborative-editing-and-distributed-text-editing" title="Permanent link">&para;</a></h3>
-<p>The most direct analogy comes from collaborative text editors (e.g., Google Docs). These systems solve the problem of concurrent edits using sophisticated algorithms. The foundational work here is <strong>Operational Transformation (OT)</strong> (Lamport, 1984; Herlihy &amp; Shavit, 2008) and <strong>Conflict-Free Replicated Data Types (CRDTs)</strong>. OT transforms operations (e.g., "insert 'A' at index 5") based on concurrent operations that have already been applied, ensuring all replicas converge to the same state.</p>
-<h3 id="23-distributed-state-management">2.3. Distributed State Management<a class="headerlink" href="#23-distributed-state-management" title="Permanent link">&para;</a></h3>
-<p>In distributed computing, maintaining consistency across asynchronous updates is a classic challenge. <strong>Vector Clocks</strong> (Lamport, 1978) are used to establish causal ordering between events in a distributed system, ensuring that an agent only processes an update after all causally preceding updates have been received.</p>
-<p><strong>The gap in current literature is the integration of these advanced distributed state management techniques (OT and Vector Clocks) directly into the stream-based, low-level I/O model of a virtual terminal session.</strong> Existing collaborative tools typically operate on structured documents, not the raw, interleaved byte streams characteristic of a PTY.</p>
-<h2 id="3-contribution-and-advancement">3. Contribution and Advancement<a class="headerlink" href="#3-contribution-and-advancement" title="Permanent link">&para;</a></h2>
-<p>AgentShell advances the field by bridging the gap between high-level AI orchestration and low-level, interactive system state management. Our primary contributions are:</p>
-<ol>
-<li><strong>Operational Transformation for PTY Streams:</strong> We implement the <code>terminal_coordinator</code> module, which utilizes <strong>Copy-On-Write (COW) virtual terminal buffers</strong> coupled with <strong>Operational Transforms (OT)</strong>. This allows the system to treat the stream of terminal input/output not as a monolithic sequence, but as a sequence of discrete, transformable operations (e.g., <code>KEY_PRESS(char)</code>, <code>CURSOR_MOVE(delta)</code>). This enables concurrent agents to issue commands that are mathematically reconciled before being rendered to the shared terminal.</li>
-<li><strong>Causal Consistency via Vector Clocks:</strong> To manage the asynchronous nature of agent execution and ensure that command sequences are processed in the correct causal order, we integrate <strong>Vector Clock synchronization</strong>. This guarantees that an agent does not act upon a file state that has been modified by another agent <em>after</em> the state it observed.</li>
-<li><strong>Enabling True Collaborative Shelling:</strong> By solving the concurrency problem at the operational level, AgentShell moves beyond simple command queuing. It allows for emergent, real-time collaboration—for instance, one agent running <code>vim</code> while another agent simultaneously sends keystrokes to navigate the file within the same shared buffer, with the system correctly merging the input streams.</li>
-</ol>
-<p>In essence, AgentShell transforms the terminal from a sequential execution environment into a <strong>concurrent, shared, transactional workspace</strong> for AI agents.</p>
-<h2 id="4-references">4. References<a class="headerlink" href="#4-references" title="Permanent link">&para;</a></h2>
-<p>[1] Lamport, L. (1978). Time, Clocks, and the Ordering of Events in a Distributed System. <em>Communications of the ACM</em>, 21(7), 558–565.
-[2] Lamport, L. (1984). Time Stamping and Logical Clocks. <em>ACM Transactions on Computer Systems</em>, 2(2), 1–21.
-[3] Herlihy, M., &amp; Shavit, N. (2008). <em>The Art of Multiprocessor Programming</em>. Morgan Kaufmann. (For foundational work on concurrent data structures and OT principles).
-[4] Google. (n.d.). <em>Operational Transformation</em>. (Referencing foundational papers on collaborative text editing systems).
-[5] OpenAI. (2023). <em>GPT-4 Technical Report</em>. (Contextual reference for the capabilities of modern LLM agents requiring complex interaction).</p>
+<h1 id="research-background">Research background<a class="headerlink" href="#research-background" title="Permanent link">&para;</a></h1>
+<h2 id="problem">Problem<a class="headerlink" href="#problem" title="Permanent link">&para;</a></h2>
+<p>When several AI agents work in one terminal, nobody can say afterwards what happened or in what order. The usual answer is event sourcing: never edit the state, only append events, and compute the state by replaying them. AgentShell applies that idea to a shared session: agents register, commands are queued for approval, a person decides, commands finish, files are edited and working directories change, each as an event.</p>
+<h2 id="what-is-implemented">What is implemented<a class="headerlink" href="#what-is-implemented" title="Permanent link">&para;</a></h2>
+<p>An append-only log with replay, manual snapshots, and keyword scoring of agents against a task. See <a href="../architecture/">Architecture</a>.</p>
+<h2 id="what-is-not-implemented">What is not implemented<a class="headerlink" href="#what-is-not-implemented" title="Permanent link">&para;</a></h2>
+<p>The project started from a plan to let several agents type into one pseudo-terminal, using copy-on-write terminal buffers and Operational Transforms ordered by vector clocks. None of that is in the repository, and nothing here was measured against it. The repository records no benchmark results, and no test starts threads or processes; the 135 pytest test functions exercise the event log, the replay, the snapshots, the types and the capability registry.</p>
+<h2 id="paper">Paper<a class="headerlink" href="#paper" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/Automate-Capture/agent-shell/blob/master/paper/AgentShell-Young2026.pdf"><code>paper/AgentShell-Young2026.pdf</code></a> describes the original plan. It carries a correction note after the abstract. A different repository, <a href="https://github.com/Automate-Capture/agent-shell-coordination">agent-shell-coordination</a>, has a paper with the same title and file name.</p>
 
 
 

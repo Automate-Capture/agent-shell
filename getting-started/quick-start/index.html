@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time collaborative terminal for concurrent AI agent execution.">
+        <meta name="description" content="Event log and replay for the session state of several AI agents sharing a terminal.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agentshell-quick-start-guide" class="md-skip">
+        <a href="#quick-start" class="md-skip">
           Skip to content
         </a>
       
@@ -515,24 +515,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -549,97 +531,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📦 Installation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏗️ Core Concepts
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛠️ Usage Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🛠️ Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-initializing-a-collaborative-session" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Initializing a Collaborative Session
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-simulating-a-conflict-resolution-event" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Simulating a Conflict Resolution Event
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-coordinating-a-terminal-operation-conceptual" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Coordinating a Terminal Operation (Conceptual)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -781,86 +672,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📦 Installation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏗️ Core Concepts
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛠️ Usage Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🛠️ Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-initializing-a-collaborative-session" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Initializing a Collaborative Session
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-simulating-a-conflict-resolution-event" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Simulating a Conflict Resolution Event
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-coordinating-a-terminal-operation-conceptual" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Coordinating a Terminal Operation (Conceptual)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -879,105 +690,55 @@
   
 
 
-<h1 id="agentshell-quick-start-guide">🚀 AgentShell Quick Start Guide<a class="headerlink" href="#agentshell-quick-start-guide" title="Permanent link">&para;</a></h1>
-<p>AgentShell is a framework designed to build real-time, collaborative AI agent terminal systems. It allows multiple autonomous agents to interact concurrently within shared terminal sessions, ensuring state consistency through advanced synchronization mechanisms like Operational Transforms (OT) and Vector Clocks.</p>
-<p>This guide will get you up and running with the core components.</p>
-<h2 id="installation">📦 Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<p>Assuming you have a Python environment set up, you can install AgentShell:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>agent_shell
+<h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>This example records four events for one agent, then opens a second <code>SessionManager</code> on the same folder to show that the state is rebuilt from <code>events.log</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collab</span><span class="w"> </span><span class="kn">import</span> <span class="n">CapabilityRegistry</span><span class="p">,</span> <span class="n">SessionManager</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">session</span> <span class="o">=</span> <span class="n">SessionManager</span><span class="p">(</span><span class="n">session_name</span><span class="o">=</span><span class="s2">"demo"</span><span class="p">,</span> <span class="n">persist_dir</span><span class="o">=</span><span class="n">tmp</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">session</span><span class="o">.</span><span class="n">record_event</span><span class="p">(</span><span class="s2">"agent_registered"</span><span class="p">,</span> <span class="s2">"coder"</span><span class="p">,</span> <span class="p">{</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="s2">"agent_id"</span><span class="p">:</span> <span class="s2">"coder"</span><span class="p">,</span> <span class="s2">"capabilities"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"debugging"</span><span class="p">],</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"timestamp"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="p">})</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">session</span><span class="o">.</span><span class="n">record_event</span><span class="p">(</span><span class="s2">"approval_queued"</span><span class="p">,</span> <span class="s2">"coder"</span><span class="p">,</span> <span class="p">{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="s2">"approval_id"</span><span class="p">:</span> <span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"agent_id"</span><span class="p">:</span> <span class="s2">"coder"</span><span class="p">,</span> <span class="s2">"command"</span><span class="p">:</span> <span class="s2">"pytest -x"</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="s2">"working_dir"</span><span class="p">:</span> <span class="s2">"/"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="p">})</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">get_session_state</span><span class="p">()[</span><span class="s2">"pending_approvals"</span><span class="p">][</span><span class="s2">"a1"</span><span class="p">][</span><span class="s2">"status"</span><span class="p">])</span>    <span class="c1"># pending</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">session</span><span class="o">.</span><span class="n">record_event</span><span class="p">(</span><span class="s2">"approval_decided"</span><span class="p">,</span> <span class="s2">"human"</span><span class="p">,</span> <span class="p">{</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="s2">"approval_id"</span><span class="p">:</span> <span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"approved"</span><span class="p">,</span> <span class="s2">"decided_at"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="s2">"edited_command"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"decision_note"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="p">})</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">session</span><span class="o">.</span><span class="n">record_event</span><span class="p">(</span><span class="s2">"command_executed"</span><span class="p">,</span> <span class="s2">"coder"</span><span class="p">,</span> <span class="p">{</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="s2">"approval_id"</span><span class="p">:</span> <span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"agent_id"</span><span class="p">:</span> <span class="s2">"coder"</span><span class="p">,</span> <span class="s2">"command"</span><span class="p">:</span> <span class="s2">"pytest -x"</span><span class="p">,</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        <span class="s2">"exit_code"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"working_dir"</span><span class="p">:</span> <span class="s2">"/"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        <span class="s2">"duration_ms"</span><span class="p">:</span> <span class="mi">1200</span><span class="p">,</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="p">})</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="c1"># A new manager on the same folder rebuilds the state by replaying events.log.</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="n">reloaded</span> <span class="o">=</span> <span class="n">SessionManager</span><span class="p">(</span><span class="n">session_name</span><span class="o">=</span><span class="s2">"demo"</span><span class="p">,</span> <span class="n">persist_dir</span><span class="o">=</span><span class="n">tmp</span><span class="p">)</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="n">state</span> <span class="o">=</span> <span class="n">reloaded</span><span class="o">.</span><span class="n">get_session_state</span><span class="p">()</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">"pending_approvals"</span><span class="p">][</span><span class="s2">"a1"</span><span class="p">][</span><span class="s2">"status"</span><span class="p">])</span>                          <span class="c1"># approved</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">"recent_commands"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"command"</span><span class="p">],</span> <span class="n">state</span><span class="p">[</span><span class="s2">"event_count"</span><span class="p">])</span>       <span class="c1"># pytest -x 4</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="n">registry</span> <span class="o">=</span> <span class="n">CapabilityRegistry</span><span class="p">()</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="n">registry</span><span class="o">.</span><span class="n">register_agent</span><span class="p">(</span><span class="s2">"coder"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Coder Agent"</span><span class="p">,</span> <span class="n">capabilities</span><span class="o">=</span><span class="p">[</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"debugging"</span><span class="p">])</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="n">registry</span><span class="o">.</span><span class="n">register_agent</span><span class="p">(</span><span class="s2">"tester"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Test Agent"</span><span class="p">,</span> <span class="n">capabilities</span><span class="o">=</span><span class="p">[</span><span class="s2">"python_testing"</span><span class="p">,</span> <span class="s2">"qa"</span><span class="p">])</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">registry</span><span class="o">.</span><span class="n">find_agents_for_task</span><span class="p">(</span><span class="s2">"debug Python tests"</span><span class="p">))</span>
 </code></pre></div>
-<h2 id="core-concepts">🏗️ Core Concepts<a class="headerlink" href="#core-concepts" title="Permanent link">&para;</a></h2>
-<p>AgentShell revolves around managing shared state across multiple agents. Key concepts include:</p>
-<ul>
-<li><strong>Session Management:</strong> Tracking the state and participants of a shared terminal session (<code>session_manager.py</code>).</li>
-<li><strong>Capability Registry:</strong> Defining what actions agents are allowed to perform (<code>capability_registry.py</code>).</li>
-<li><strong>Conflict Resolution:</strong> Using OT and Vector Clocks to merge concurrent changes safely (<code>conflict_resolver.py</code>).</li>
-<li><strong>Terminal Coordination:</strong> The core logic for handling concurrent PTY operations using Copy-On-Write (CoW) buffers (<code>terminal_coordinator</code> - <em>Note: This module is implied by the goal and is the central piece of the system</em>).</li>
-</ul>
-<h2 id="usage-examples">🛠️ Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
-<p>The following examples demonstrate how to initialize and interact with the core components of AgentShell.</p>
-<h3 id="example-1-initializing-a-collaborative-session">Example 1: Initializing a Collaborative Session<a class="headerlink" href="#example-1-initializing-a-collaborative-session" title="Permanent link">&para;</a></h3>
-<p>This example shows how to set up a basic session and register capabilities for two agents.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_shell.collab.session_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionManager</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_shell.collab.capability_registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">CapabilityRegistry</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 1. Initialize the Capability Registry</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">registry</span> <span class="o">=</span> <span class="n">CapabilityRegistry</span><span class="p">()</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">registry</span><span class="o">.</span><span class="n">register_capability</span><span class="p">(</span><span class="s2">&quot;file_edit&quot;</span><span class="p">,</span> <span class="s2">&quot;Allows modification of shared files.&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">registry</span><span class="o">.</span><span class="n">register_capability</span><span class="p">(</span><span class="s2">&quot;command_execute&quot;</span><span class="p">,</span> <span class="s2">&quot;Allows running shell commands.&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># 2. Initialize the Session Manager</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">session_id</span> <span class="o">=</span> <span class="s2">&quot;terminal_session_001&quot;</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">session_manager</span> <span class="o">=</span> <span class="n">SessionManager</span><span class="p">(</span><span class="n">session_id</span><span class="p">,</span> <span class="n">registry</span><span class="p">)</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Session &#39;</span><span class="si">{</span><span class="n">session_id</span><span class="si">}</span><span class="s2">&#39; initialized.&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Available capabilities: </span><span class="si">{</span><span class="n">session_manager</span><span class="o">.</span><span class="n">get_available_capabilities</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1"># Simulate adding agents</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">agent_a_id</span> <span class="o">=</span> <span class="s2">&quot;AgentAlpha&quot;</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="n">agent_b_id</span> <span class="o">=</span> <span class="s2">&quot;AgentBeta&quot;</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">session_manager</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">agent_a_id</span><span class="p">)</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">session_manager</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">agent_b_id</span><span class="p">)</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Agents </span><span class="si">{</span><span class="n">agent_a_id</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">agent_b_id</span><span class="si">}</span><span class="s2"> joined the session.&quot;</span><span class="p">)</span>
+<p>Printed when run once against this repository:</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pending
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>approved
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pytest -x 4
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[('coder', 0.5), ('tester', 0.11428571428571428)]
 </code></pre></div>
-<h3 id="example-2-simulating-a-conflict-resolution-event">Example 2: Simulating a Conflict Resolution Event<a class="headerlink" href="#example-2-simulating-a-conflict-resolution-event" title="Permanent link">&para;</a></h3>
-<p>This demonstrates how the <code>ConflictResolver</code> would handle two agents attempting to modify the same terminal buffer state concurrently.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_shell.collab.conflict_resolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConflictResolver</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_shell.collab.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TerminalBufferState</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Assume we have an initial state</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">initial_state</span> <span class="o">=</span> <span class="n">TerminalBufferState</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Welcome to the shared terminal.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Initialize the resolver</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">resolver</span> <span class="o">=</span> <span class="n">ConflictResolver</span><span class="p">()</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Agent A makes a change (Operation A)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">op_a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;insert&quot;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Agent A typed: &quot;</span><span class="p">}</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">state_after_a</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">apply_operation</span><span class="p">(</span><span class="n">initial_state</span><span class="p">,</span> <span class="n">op_a</span><span class="p">)</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1"># Agent B makes a conflicting change (Operation B) based on the *original* state</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">op_b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;insert&quot;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Agent B typed: &quot;</span><span class="p">}</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Resolve the conflict between Op B and the state resulting from Op A</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="c1"># The resolver uses OT logic to transform Op B against Op A&#39;s changes.</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">resolved_state</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">resolve_conflict</span><span class="p">(</span><span class="n">state_after_a</span><span class="p">,</span> <span class="n">op_b</span><span class="p">)</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Conflict Resolution Simulation ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Initial Content: </span><span class="si">{</span><span class="n">initial_state</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;State after A: </span><span class="si">{</span><span class="n">state_after_a</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Final Resolved Content: </span><span class="si">{</span><span class="n">resolved_state</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="example-3-coordinating-a-terminal-operation-conceptual">Example 3: Coordinating a Terminal Operation (Conceptual)<a class="headerlink" href="#example-3-coordinating-a-terminal-operation-conceptual" title="Permanent link">&para;</a></h3>
-<p>This illustrates the high-level flow where the <code>terminal_coordinator</code> (the module responsible for CoW and OT application) manages the interaction between agents and the virtual terminal.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># NOTE: This requires the full implementation of terminal_coordinator,</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># but shows the intended interface.</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_shell.terminal_coordinator</span><span class="w"> </span><span class="kn">import</span> <span class="n">TerminalCoordinator</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_shell.collab.session_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionManager</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Setup (using components from Example 1)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">session_manager</span> <span class="o">=</span> <span class="n">SessionManager</span><span class="p">(</span><span class="s2">&quot;terminal_session_002&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">coordinator</span> <span class="o">=</span> <span class="n">TerminalCoordinator</span><span class="p">(</span><span class="n">session_manager</span><span class="p">)</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1"># Agent Alpha wants to execute a command</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">agent_alpha_id</span> <span class="o">=</span> <span class="s2">&quot;AgentAlpha&quot;</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">command</span> <span class="o">=</span> <span class="s2">&quot;ls -l&quot;</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Terminal Coordination Simulation ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Agent </span><span class="si">{</span><span class="n">agent_alpha_id</span><span class="si">}</span><span class="s2"> requests command execution: &#39;</span><span class="si">{</span><span class="n">command</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="c1"># The coordinator handles:</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># 1. Checking capabilities via SessionManager.</span>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="c1"># 2. Applying the command execution operation to the CoW buffer.</span>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="c1"># 3. Generating an OT transformation if another agent is typing concurrently.</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    <span class="n">output_stream</span> <span class="o">=</span> <span class="n">coordinator</span><span class="o">.</span><span class="n">execute_command</span><span class="p">(</span><span class="n">agent_alpha_id</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Command executed successfully. Output received.&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Terminal Output Snippet: </span><span class="si">{</span><span class="n">output_stream</span><span class="p">[:</span><span class="mi">50</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error during coordination: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div>
+<p>Events are recorded with <code>record_event(event_type, agent_id, payload)</code>. The payload keys for each event type are the <code>Payload</code> classes in <code>collab/types.py</code>. Nothing checks that a command was really approved before it ran: the caller records both facts.</p>
+<p><code>CapabilityRegistry</code> and <code>SessionManager</code> are separate: registering an agent in one does not register it in the other.</p>
 
 
 
